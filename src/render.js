@@ -8,8 +8,7 @@ const HANDSET = `<svg class="handset" viewBox="0 0 24 24" width="18" height="18"
 
 const ARROW = `<svg class="arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-const RING = "M63.83 81.06A34 34 0 1 1 79.44 67.00";
-const TAIL = "M56 68L92 88";
+const LOGO = `./images/logo/conquest-logo.png`;
 
 const PHOTOS = {
   "cq-wipe-door": {
@@ -47,17 +46,6 @@ function phoneAnchor(className = "phone") {
   return `<a class="${className}" href="${TEL}" aria-label="Call Conquest Detailing on ${PHONE}">${PHONE}</a>`;
 }
 
-function logoPicture(stem, w, h, kind) {
-  const src = stem.includes("mark") ? `${stem}-transparent-${h === 36 ? "72" : "144"}` : `${stem}-h${h === 44 ? "88" : "176"}`;
-  const src2 = stem.includes("mark") ? `${stem}-transparent-144` : `${stem}-h176`;
-  const x2 = h === 36 ? "2x" : "2x";
-  const x4 = "4x";
-  return `<picture class="for-${kind}">
-    <source type="image/webp" srcset="./images/logo/${src}.webp ${x2}, ./images/logo/${src2}.webp ${x4}">
-    <img src="./images/logo/${src}.png" srcset="./images/logo/${src}.png ${x2}, ./images/logo/${src2}.png ${x4}" width="${w}" height="${h}" alt="">
-  </picture>`;
-}
-
 function navLink(href, label, current) {
   return `<a href="${href}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
 }
@@ -73,14 +61,7 @@ function header(page) {
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="./" aria-label="Conquest Detailing, home">
-      <span class="brand-full">
-        ${logoPicture("conquest-logo-transparent", 171, 44, "light")}
-        ${logoPicture("conquest-logo-reversed-transparent", 171, 44, "rev")}
-      </span>
-      <span class="brand-mini">
-        ${logoPicture("conquest-mark", 36, 36, "light")}
-        ${logoPicture("conquest-mark-reversed", 36, 36, "rev")}
-      </span>
+      <img src="${LOGO}" width="640" height="640" alt="">
     </a>
     <nav class="nav" aria-label="Pages">
       <div class="drop">
@@ -102,7 +83,7 @@ function header(page) {
   </div>
 </header>
 <nav class="mobile-menu" id="menu" aria-label="Menu" hidden>
-  <a class="menu-logo" href="./" aria-label="Conquest Detailing, home"><img src="./images/logo/conquest-logo-reversed.svg" alt="" width="171" height="44"></a>
+  <a class="menu-logo" href="./" aria-label="Conquest Detailing, home"><img src="${LOGO}" width="640" height="640" alt=""></a>
   ${navLink("./", "Home", page === "home")}
   ${navLink("./services.html", "Services", servicesCurrent)}
   ${live.map((service) => navLink(`./${service.slug}.html`, service.name, page === service.slug)).join("")}
@@ -120,7 +101,7 @@ function footer() {
   return `<footer class="site-footer on-deep">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href="./"><img src="./images/logo/conquest-logo-reversed-transparent-h88.png" srcset="./images/logo/conquest-logo-reversed-transparent-h88.webp 2x, ./images/logo/conquest-logo-reversed-transparent-h176.webp 4x" width="171" height="44" alt="Conquest Detailing"></a>
+      <a href="./"><img src="${LOGO}" width="640" height="640" alt="Conquest Detailing"></a>
       <p>Family owned and locally owned. Free quotes, price agreed first.</p>
     </div>
     <div class="footer-links">
@@ -282,7 +263,6 @@ function renderForm(kind, preselect, page) {
   return `<!-- Max: wire sending later. action="#" on purpose. -->
 <form class="qform${kind === "full" ? " is-full" : ""}${kind === "suburb" ? " is-suburb" : ""}" id="quote-form" name="contact" action="#" method="post" enctype="multipart/form-data">
   <div class="qform-success" hidden>
-    <svg class="qform-q" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><path class="cq-ring" d="${RING}" fill="none" stroke="#0E3A2F" stroke-width="14" stroke-linecap="round"/><path class="cq-tail" d="${TAIL}" fill="none" stroke="#2FC28B" stroke-width="14" stroke-linecap="round"/></svg>
     <h2>Quote request sent.</h2>
     <p>Thanks. We'll be in touch with a price. If it's easier to talk, call ${phoneAnchor()}.</p>
   </div>
@@ -316,19 +296,9 @@ function lensPicture(id, size, eager) {
 }
 
 function lensHTML(id, size, flags) {
-  const onDeep = flags.includes("on-deep");
-  const tail = flags.includes("tail");
   const eager = flags.includes("eager");
-  const stroke = onDeep ? "#F5F8F5" : "#0E3A2F";
-  const tailPath = tail
-    ? `<path class="cq-tail" d="${TAIL}" fill="none" stroke="#2FC28B" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
-    : "";
-  return `<div class="lens lens-${size}${tail ? " has-tail" : ""}">
+  return `<div class="lens lens-${size}">
     ${lensPicture(id, size, eager)}
-    <svg class="lens-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-      <path class="cq-ring" d="${RING}" fill="none" stroke="${stroke}" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-      ${tailPath}
-    </svg>
   </div>`;
 }
 
@@ -390,12 +360,8 @@ function processSteps() {
   ];
   const items = steps
     .map(([title, copy], index) => {
-      const last = index === steps.length - 1;
-      const mark = last
-        ? `<svg class="step-ring step-q" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><path class="cq-ring" d="${RING}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><path class="cq-tail" d="${TAIL}" fill="none" stroke="#2FC28B" stroke-width="14" stroke-linecap="round"/></svg>`
-        : `<svg class="step-ring" viewBox="16 16 68 68" width="18" height="18" aria-hidden="true" focusable="false"><path d="${RING}" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></svg>`;
-      return `<li${last ? ' class="run-last"' : ""}>
-        <span class="run-mark">${mark}</span>
+      return `<li>
+        <span class="run-mark"><span class="run-dot"></span></span>
         <h3>${title}</h3>
         <p>${copy}</p>
       </li>`;
@@ -409,7 +375,7 @@ function processSteps() {
 }
 
 function quoteClose(heading) {
-  return `<section class="close on-deep">
+  return `<section class="close">
   <div class="wrap close-grid">
     <div class="close-copy">
       <h2>${heading}</h2>
@@ -419,9 +385,6 @@ function quoteClose(heading) {
         <a class="btn btn-quote" href="./quote.html">Get a quote</a>
         <a class="btn btn-call" href="${TEL}" aria-label="Call Conquest Detailing on ${PHONE}">${HANDSET}Call</a>
       </div>
-    </div>
-    <div class="close-mark" aria-hidden="true">
-      <svg viewBox="0 0 100 100" width="420" height="420" focusable="false"><path d="${RING}" fill="none" stroke="#B4C3BE" stroke-width="14" stroke-linecap="round"/><path d="${TAIL}" fill="none" stroke="#2FC28B" stroke-width="14" stroke-linecap="round"/></svg>
     </div>
   </div>
 </section>`;
@@ -457,7 +420,6 @@ function portraitPhoto() {
 
 function headAssets() {
   return `<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
