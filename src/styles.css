@@ -67,7 +67,7 @@ h3, .lens-name, .qform-title {
   line-height: 1.2;
 }
 
-.display, .close-phone, .reach-phone {
+.display {
   font-size: var(--t-display);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -439,57 +439,85 @@ body.menu-open .menu-logo { display: none; }
   min-height: clamp(34rem, 78vh, 46rem);
   display: flex;
   align-items: center;
-  padding: 0.5rem 0 0.85rem;
+  padding: 1.25rem 0 1.5rem;
   position: relative;
-  overflow-x: clip;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--deep);
 }
 
-.theme-deep .hero { background: var(--deep); color: var(--white); }
-.theme-light .hero { background: var(--rinse); color: var(--deep); }
+.hero-media { position: absolute; inset: 0; z-index: 0; }
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  display: block;
+}
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(14, 58, 47, 0.78) 0%, rgba(14, 58, 47, 0.28) 16%, transparent 34%),
+    linear-gradient(100deg, rgba(14, 58, 47, 0.94) 0%, rgba(14, 58, 47, 0.84) 34%, rgba(14, 58, 47, 0.4) 62%, rgba(14, 58, 47, 0.25) 100%),
+    linear-gradient(to top, rgba(14, 58, 47, 0.72) 0%, rgba(14, 58, 47, 0.18) 42%, transparent 68%);
+}
+
+body.photo-hero .hero {
+  margin-top: -5.25rem;
+  padding-top: 6.5rem;
+}
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem);
-  gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: 1.25rem 2rem;
   align-items: center;
   position: relative;
-  width: min(1240px, calc(100% - 2.5rem));
+  z-index: 1;
+  width: 100%;
+  max-width: 1180px;
   margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+  box-sizing: border-box;
+}
+
+.hero-note {
+  margin-top: 1rem;
+  color: var(--rinse);
+  font-size: var(--t-small);
+  max-width: 36rem;
 }
 
 .hero-copy, .hero-form { position: relative; z-index: 2; min-width: 0; }
 
 .hero-copy { max-width: 40rem; }
 
-body[data-page="quote"] .hero { align-items: start; min-height: 0; }
-body[data-page="quote"] .hero-copy {
-  position: sticky;
-  top: 5.25rem;
-  align-self: start;
+body[data-page="quote"] .hero,
+body[data-page="quote"] .hero-grid { align-items: start; }
+body[data-page="quote"] .hero-form { align-self: start; }
+body[data-page="quote"] .hero-copy { padding-top: 0.5rem; }
+.hero-copy .lead { color: var(--rinse); }
+
+body.photo-hero:not(.is-scrolled) .site-header {
+  background: transparent;
+  color: var(--white);
 }
-body[data-page="quote"] .talk { margin-top: 1.25rem; }
-body[data-page="quote"] .talk h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); margin-bottom: 0.35rem; }
-body[data-page="quote"] .talk .phone { font-size: clamp(2rem, 3.2vw, 2.8rem); font-weight: 800; color: var(--white); letter-spacing: -0.03em; }
-body[data-page="quote"] .hero-copy a,
-body[data-page="quote"] .talk p,
-body[data-page="quote"] .talk a { color: var(--rinse); }
-body[data-page="quote"] .talk p { margin-top: 0.2rem; }
-body[data-page="quote"] .next { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
-body[data-page="quote"] .next li { font-size: 1rem; line-height: 1.4; max-width: 36rem; }
+body.photo-hero:not(.is-scrolled) .logo picture.for-light { display: none; }
+body.photo-hero:not(.is-scrolled) .logo picture.for-rev { display: block; }
+body.photo-hero:not(.is-scrolled) .header-quote {
+  background: var(--white);
+  color: var(--deep);
+}
+body.photo-hero:not(.is-scrolled) .nav a[aria-current="page"]::after,
+body.photo-hero:not(.is-scrolled) .nav a.is-section::after { background: var(--jade); }
 
 .hero-form {
   position: relative;
   display: flex;
   justify-content: flex-end;
-}
-
-.hero-stage {
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  top: 0;
-  transform: translate(42%, 6%);
-  pointer-events: none;
+  align-self: end;
 }
 
 .band { padding-block: var(--pad-y); overflow-x: clip; }
@@ -667,8 +695,12 @@ body[data-page="quote"] .next li { font-size: 1rem; line-height: 1.4; max-width:
 .close-copy h2 { max-width: 14em; }
 .close-phone {
   display: inline-block;
-  margin-top: 0.8rem;
+  margin-top: 0.65rem;
   color: var(--white);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-decoration-thickness: 2px;
 }
 .close-copy p { margin-top: 0.8rem; color: var(--rinse); }
@@ -717,7 +749,7 @@ body[data-page="quote"] .next li { font-size: 1rem; line-height: 1.4; max-width:
 .qform {
   position: relative;
   z-index: 1;
-  width: min(100%, 30rem);
+  width: min(100%, 22rem);
   flex: none;
   background: var(--white);
   color: var(--deep);
@@ -1044,20 +1076,9 @@ details[open] .faq-mark .cq-tail {
 @media (max-width: 899px) {
   .hero { align-items: stretch; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-form { display: flex; flex-direction: column; justify-content: flex-start; }
-  .qform { width: 100%; }
-  .hero-stage {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    align-self: flex-end;
-    order: -1;
-    margin: 0 0 1rem;
-  }
+  .hero-form { display: flex; flex-direction: column; justify-content: flex-start; align-self: stretch; order: 2; }
   .hero-copy { order: 1; }
-  .hero-form { order: 2; }
-  .hero-stage .lens { --lens: 200px; }
+  .qform { width: 100%; }
   .lens-row, .blocks, .cities, .footer-grid, .halves, .split, .side, .family, .reach-grid, .close-grid, .miss-grid {
     grid-template-columns: 1fr;
   }
@@ -1067,7 +1088,7 @@ details[open] .faq-mark .cq-tail {
     justify-self: center;
   }
   .split-lens, .halves .split-lens { max-width: 100%; justify-self: center; }
-  .hero-grid { width: min(1240px, calc(100% - 2.5rem)); }
+  .hero-grid { padding-inline: 1.25rem; }
   .close-mark, .reach-mark { justify-self: end; margin: 1rem 0 0 auto; }
   .close-mark svg, .reach-mark { width: min(200px, 48vw); }
   .footer-links { grid-template-columns: 1fr 1fr; }
@@ -1088,7 +1109,6 @@ details[open] .faq-mark .cq-tail {
   }
   .mobile-bar.is-on, html.no-js .mobile-bar { transform: none; }
   .site-footer { padding-bottom: calc(var(--pad-y) + 4.75rem + env(safe-area-inset-bottom)); }
-  body[data-page="quote"] .hero-copy { position: static; }
   body.menu-open .mobile-bar { display: none; }
   .plain-mark { position: relative; right: auto; top: auto; transform: none; display: block; margin: 1.5rem 0 0 auto; width: 120px; }
 }

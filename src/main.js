@@ -87,11 +87,12 @@ function filledCount(form) {
 function paintRing(form) {
   const ring = form.querySelector(".qform-mark .cq-ring");
   const status = form.querySelector("[data-ring-status]");
-  if (!ring) return;
-  const length = ring.getTotalLength();
   const count = filledCount(form);
-  ring.style.strokeDasharray = `${length}`;
-  ring.style.strokeDashoffset = `${length * (1 - count / 5)}`;
+  if (ring) {
+    const length = ring.getTotalLength();
+    ring.style.strokeDasharray = `${length}`;
+    ring.style.strokeDashoffset = `${length * (1 - count / 5)}`;
+  }
   if (status) {
     status.textContent = count === 5 ? "All set. Send when you're ready." : `${count} of 5 needed details done.`;
   }

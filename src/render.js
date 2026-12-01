@@ -291,12 +291,7 @@ function renderForm(kind, preselect, page) {
     <p>Sorry about that. Please call ${phoneAnchor()}, or email the details to ${EMAIL}.</p>
   </div>
   <fieldset class="qform-fields">
-    <legend>
-      <span class="qform-legend">
-        <svg class="qform-mark" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><path class="cq-track" d="${RING}" fill="none" stroke="#4A6B63" stroke-width="14" stroke-linecap="round"/><path class="cq-ring" d="${RING}" fill="none" stroke="#0E3A2F" stroke-width="14" stroke-linecap="round"/></svg>
-        <span class="qform-title">Get your quote</span>
-      </span>
-    </legend>
+    <legend><span class="qform-title">Get your quote</span></legend>
     <p class="sr-only" aria-live="polite" data-ring-status></p>
     <p class="hp"><label>Leave this empty. <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
     <input type="hidden" name="page" value="${page}">
@@ -432,6 +427,20 @@ function quoteClose(heading) {
 </section>`;
 }
 
+function heroPhoto(id) {
+  if (id === "cq-driveway-wide") {
+    return `<div class="hero-media"><picture>
+      <source type="image/webp" srcset="./images/photos/cq-driveway-wide-800w.webp 800w, ./images/photos/cq-driveway-wide-1200w.webp 1200w, ./images/photos/cq-driveway-wide-1600w.webp 1600w, ./images/photos/cq-driveway-wide.webp 1914w" sizes="100vw">
+      <img src="./images/photos/cq-driveway-wide.jpg" srcset="./images/photos/cq-driveway-wide-800w.jpg 800w, ./images/photos/cq-driveway-wide-1200w.jpg 1200w, ./images/photos/cq-driveway-wide-1600w.jpg 1600w, ./images/photos/cq-driveway-wide.jpg 1914w" sizes="100vw" width="1914" height="820" alt="Family SUV parked on a suburban driveway in front of a brick house and a gum tree, morning light." fetchpriority="high" decoding="async">
+    </picture></div>`;
+  }
+  const photo = PHOTOS[id];
+  return `<div class="hero-media"><picture>
+    <source type="image/webp" srcset="./images/photos/${id}-800w.webp 800w, ./images/photos/${id}.webp 1200w" sizes="100vw">
+    <img src="./images/photos/${id}.jpg" srcset="./images/photos/${id}-800w.jpg 800w, ./images/photos/${id}.jpg 1200w" sizes="100vw" width="${photo.w}" height="${photo.h}" alt="${photo.alt}" fetchpriority="high" decoding="async">
+  </picture></div>`;
+}
+
 function widePhoto() {
   return `<picture>
     <source type="image/webp" srcset="./images/photos/cq-driveway-wide-800w.webp 800w, ./images/photos/cq-driveway-wide-1200w.webp 1200w, ./images/photos/cq-driveway-wide-1600w.webp 1600w, ./images/photos/cq-driveway-wide.webp 1914w" sizes="100vw">
@@ -474,6 +483,7 @@ export function applySite(html) {
   out = swap(out, "<!--SERVICE_TABLE-->", serviceTable());
   out = swap(out, "<!--PROCESS-->", processSteps());
   out = swap(out, "<!--WIDE-->", widePhoto());
+  out = out.replace(/<!--HERO:([a-z0-9-]+)-->/g, (_, id) => heroPhoto(id));
   out = swap(out, "<!--PORTRAIT-->", portraitPhoto());
   out = out.replace(/<!--LENS:([a-z0-9-]+):(\d+)((?::[a-z0-9-]+)*)-->/g, (_, id, size, flagText) =>
     lensHTML(id, Number(size), (flagText || "").split(":").filter(Boolean)),
