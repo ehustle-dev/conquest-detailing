@@ -173,7 +173,7 @@ function field(id, label, control, help = "", extra = "") {
 function renderForm(kind, preselect, page) {
   const live = liveServices();
   const options = [
-    `<option value=""${preselect ? "" : " selected"}></option>`,
+    `<option value=""${preselect ? "" : " selected"}>Choose one</option>`,
     ...live.map(
       (service) =>
         `<option value="${service.formValue}"${service.formValue === preselect ? " selected" : ""}>${service.formValue}</option>`,
@@ -200,7 +200,7 @@ function renderForm(kind, preselect, page) {
     "q-size",
     "Size",
     `<select id="q-size" name="size">
-      <option value="" selected></option>
+      <option value="" selected>Choose one</option>
       <option>Small car (hatch or small sedan)</option>
       <option>Medium car or SUV</option>
       <option>Large SUV, ute or 4WD</option>
@@ -268,19 +268,19 @@ function renderForm(kind, preselect, page) {
     "field-message",
   );
 
-  const required =
-    kind === "suburb"
-      ? `${suburb}${service}${notSure}${vehicle}${name}${phone}`
-      : `${service}${notSure}${vehicle}${suburb}${name}${phone}`;
-
+  const place = `<div class="pair pair-place">${vehicle}${suburb}</div>`;
+  const who = `<div class="pair">${name}${phone}</div>`;
   const more = `${size}${email}${photos}${day}${message}`;
+  const tail = `<button class="details-toggle" type="button" aria-expanded="false" aria-controls="more-details">More details (photos, size, day)</button><div class="form-more" id="more-details">${more}</div>`;
   const fields =
     kind === "full"
-      ? `${service}${notSure}${vehicle}${size}${suburb}${name}${phone}${email}${photos}${day}${message}`
-      : `${required}<button class="details-toggle" type="button" aria-expanded="false" aria-controls="more-details">More details (photos, size, day)</button><div class="form-more" id="more-details">${more}</div>`;
+      ? `${service}${notSure}${place}${size}${who}${email}${photos}${day}${message}`
+      : kind === "suburb"
+        ? `${place}${service}${notSure}${who}${tail}`
+        : `${service}${notSure}${place}${who}${tail}`;
 
-  return `<!-- Max: wire sending later. action="#" on purpose. No FormSubmit, Netlify, or mailto action. -->
-<form class="qform${kind === "full" ? " is-full" : ""}" id="quote-form" name="contact" action="#" method="post" enctype="multipart/form-data">
+  return `<!-- Max: wire sending later. action="#" on purpose. -->
+<form class="qform${kind === "full" ? " is-full" : ""}${kind === "suburb" ? " is-suburb" : ""}" id="quote-form" name="contact" action="#" method="post" enctype="multipart/form-data">
   <div class="qform-success" hidden>
     <svg class="qform-q" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><path class="cq-ring" d="${RING}" fill="none" stroke="#0E3A2F" stroke-width="14" stroke-linecap="round"/><path class="cq-tail" d="${TAIL}" fill="none" stroke="#2FC28B" stroke-width="14" stroke-linecap="round"/></svg>
     <h2>Quote request sent.</h2>
@@ -407,8 +407,8 @@ function processSteps() {
     })
     .join("");
   return `<div class="run">
-    <svg class="run-line run-line-x" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="run-stroke" d="M0 2 H100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
-    <svg class="run-line run-line-y" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="run-stroke" d="M2 0 V100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="run-line run-line-x" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="run-stroke" d="M1 4 H99" pathLength="100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="run-line run-line-y" viewBox="0 0 8 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="run-stroke" d="M4 1 V99" pathLength="100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
     <ol>${items}</ol>
   </div>`;
 }

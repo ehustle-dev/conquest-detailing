@@ -10,7 +10,7 @@
   --radius: 8px;
   --pad-y: clamp(3rem, 8vw, 7.5rem);
   --t-display: clamp(3rem, 9vw, 7.25rem);
-  --t-h1: clamp(2.4rem, 5.2vw, 4.5rem);
+  --t-h1: clamp(1.7rem, 3.5vw, 3.6rem);
   --t-h2: clamp(1.9rem, 3.6vw, 3.1rem);
   --t-h3: clamp(1.2rem, 1.8vw, 1.5rem);
   --t-lead: clamp(1.125rem, 1.5vw, 1.35rem);
@@ -51,8 +51,9 @@ h1, h2, h3, .city-name, .where-line, .lens-name, .qform-title, .btn, .close-phon
 
 h1 {
   font-size: var(--t-h1);
-  letter-spacing: -0.02em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 h2, .where-line {
@@ -93,7 +94,7 @@ p { max-width: 62ch; }
   margin-inline: auto;
 }
 
-.phone { font-variant-numeric: lining-nums tabular-nums; }
+.phone, a[href^="tel:"] { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 
 .sr-only {
   position: absolute;
@@ -438,7 +439,7 @@ body.menu-open .menu-logo { display: none; }
   min-height: clamp(34rem, 78vh, 46rem);
   display: flex;
   align-items: center;
-  padding: 1.5rem 0 2.5rem;
+  padding: 0.5rem 0 0.85rem;
   position: relative;
   overflow-x: clip;
 }
@@ -448,15 +449,33 @@ body.menu-open .menu-logo { display: none; }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem);
+  gap: 1rem 1.5rem;
   align-items: center;
   position: relative;
+  width: min(1240px, calc(100% - 2.5rem));
+  margin-inline: auto;
 }
 
 .hero-copy, .hero-form { position: relative; z-index: 2; min-width: 0; }
 
-.hero-copy { max-width: 38rem; }
+.hero-copy { max-width: 40rem; }
+
+body[data-page="quote"] .hero { align-items: start; min-height: 0; }
+body[data-page="quote"] .hero-copy {
+  position: sticky;
+  top: 5.25rem;
+  align-self: start;
+}
+body[data-page="quote"] .talk { margin-top: 1.25rem; }
+body[data-page="quote"] .talk h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); margin-bottom: 0.35rem; }
+body[data-page="quote"] .talk .phone { font-size: clamp(2rem, 3.2vw, 2.8rem); font-weight: 800; color: var(--white); letter-spacing: -0.03em; }
+body[data-page="quote"] .hero-copy a,
+body[data-page="quote"] .talk p,
+body[data-page="quote"] .talk a { color: var(--rinse); }
+body[data-page="quote"] .talk p { margin-top: 0.2rem; }
+body[data-page="quote"] .next { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+body[data-page="quote"] .next li { font-size: 1rem; line-height: 1.4; max-width: 36rem; }
 
 .hero-form {
   position: relative;
@@ -557,7 +576,7 @@ body.menu-open .menu-logo { display: none; }
 .run-line-x {
   position: absolute;
   left: 6%;
-  right: 6%;
+  width: 88%;
   top: 14px;
   height: 8px;
   overflow: visible;
@@ -698,13 +717,13 @@ body.menu-open .menu-logo { display: none; }
 .qform {
   position: relative;
   z-index: 1;
-  width: min(100%, 27rem);
+  width: min(100%, 30rem);
   flex: none;
   background: var(--white);
   color: var(--deep);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.75rem;
+  padding: 1.25rem;
   box-shadow: 0 20px 44px -26px rgba(14, 58, 47, 0.45);
 }
 
@@ -713,13 +732,25 @@ legend { padding: 0; width: 100%; }
 
 .qform-legend { display: flex; align-items: center; gap: 0.15rem; }
 
-.qform-mark { display: block; flex: none; }
+.qform-mark { display: block; flex: none; width: 44px; height: 44px; }
+
+.pair { display: flex; flex-direction: column; }
+.qform.is-suburb .field-suburb { order: -1; }
+
+@media (min-width: 1100px) {
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 0.7rem;
+    align-items: start;
+  }
+}
 
 .js .qform-mark .cq-ring {
   transition: stroke-dashoffset 180ms linear;
 }
 
-.field { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.85rem; }
+.field { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.45rem; }
 
 .field label { font-weight: 400; }
 
@@ -732,12 +763,13 @@ legend { padding: 0; width: 100%; }
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  min-height: 48px;
-  padding: 0.65rem 0.8rem;
+  min-height: 42px;
+  padding: 0.4rem 0.7rem;
 }
 
-.field textarea { min-height: 7rem; resize: vertical; }
-.is-full .field-message textarea { min-height: 9.5rem; }
+.field textarea { min-height: 4.5rem; resize: vertical; }
+.is-full .field-message textarea { min-height: 6.5rem; }
+.help { line-height: 1.3; }
 
 .field select {
   appearance: none;
@@ -764,8 +796,8 @@ legend { padding: 0; width: 100%; }
 .js .details-toggle {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.85rem;
-  padding: 0;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0;
   border: 0;
   background: none;
   color: var(--deep);
@@ -773,7 +805,7 @@ legend { padding: 0; width: 100%; }
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 0.16em;
-  min-height: 48px;
+  min-height: 36px;
   cursor: pointer;
 }
 
@@ -792,8 +824,8 @@ legend { padding: 0; width: 100%; }
   border: 0;
 }
 
-.qform-actions { margin-top: 1.1rem; }
-.qform-call { margin-top: 0.7rem; }
+.qform-actions { margin-top: 0.65rem; }
+.qform-call { margin-top: 0.35rem; }
 .qform-success h2, .qform-fail h2 { margin-bottom: 0.6rem; }
 .qform-success[hidden], .qform-fail[hidden] { display: none; }
 
@@ -824,8 +856,8 @@ legend { padding: 0; width: 100%; }
   gap: 2rem;
   margin-top: 2rem;
 }
-.blocks h3 { color: var(--white); margin-bottom: 0.5rem; }
-.blocks p { color: var(--on-deep-2); }
+.blocks h3 { color: var(--deep); margin-bottom: 0.5rem; }
+.blocks p { color: var(--deep); }
 
 .halves {
   display: grid;
@@ -900,7 +932,9 @@ legend { padding: 0; width: 100%; }
   white-space: nowrap;
 }
 .cities p { max-width: 16ch; }
-.cities-note { margin-top: 2.5rem; font-size: var(--t-lead); max-width: 36rem; }
+.cities-note { margin-top: 1.25rem; font-size: var(--t-lead); max-width: 40rem; }
+.areas-photo { margin: 1.75rem 0 0; }
+.areas-photo img { width: 100%; height: auto; display: block; border-radius: 8px; }
 
 .notes-wrap, .prose-wrap { max-width: 65ch; }
 .notes p { font-size: 1.2rem; margin-top: 1rem; }
@@ -1027,6 +1061,13 @@ details[open] .faq-mark .cq-tail {
   .lens-row, .blocks, .cities, .footer-grid, .halves, .split, .side, .family, .reach-grid, .close-grid, .miss-grid {
     grid-template-columns: 1fr;
   }
+  .split > .lens, .halves .lens, .split-lens .lens {
+    --lens: 200px;
+    max-width: 100%;
+    justify-self: center;
+  }
+  .split-lens, .halves .split-lens { max-width: 100%; justify-self: center; }
+  .hero-grid { width: min(1240px, calc(100% - 2.5rem)); }
   .close-mark, .reach-mark { justify-self: end; margin: 1rem 0 0 auto; }
   .close-mark svg, .reach-mark { width: min(200px, 48vw); }
   .footer-links { grid-template-columns: 1fr 1fr; }
@@ -1046,7 +1087,8 @@ details[open] .faq-mark .cq-tail {
     transition: transform 180ms linear;
   }
   .mobile-bar.is-on, html.no-js .mobile-bar { transform: none; }
-  body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: calc(var(--pad-y) + 4.75rem + env(safe-area-inset-bottom)); }
+  body[data-page="quote"] .hero-copy { position: static; }
   body.menu-open .mobile-bar { display: none; }
   .plain-mark { position: relative; right: auto; top: auto; transform: none; display: block; margin: 1.5rem 0 0 auto; width: 120px; }
 }
@@ -1062,9 +1104,8 @@ details[open] .faq-mark .cq-tail {
     position: absolute;
     left: 10px;
     top: 0;
-    bottom: 0;
     width: 8px;
-    height: auto;
+    height: 100%;
     overflow: visible;
   }
   .run li { position: relative; padding: 0 0 1.35rem 0.4rem; }
@@ -1085,7 +1126,7 @@ details[open] .faq-mark .cq-tail {
 }
 
 @media (max-width: 400px) {
-  .header-inner, .wrap, .wide-band figcaption { width: calc(100% - 1.5rem); }
+  .header-inner, .wide-band figcaption { width: calc(100% - 1.5rem); }
   .header-phone { font-size: 0.95rem; }
 }
 
