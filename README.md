@@ -1,3 +1,5 @@
 # Conquest Detailing
 
-Mobile car detailing across Brisbane, Ipswich and the Gold Coast.
+Family-owned car detailing in Brisbane, Ipswich and the Gold Coast. Free quotes, price agreed first.
+
+https://ehustle-dev.github.io/conquest-detailing/
